@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yangshuo CityLiving Guide 2026 · Page Reader</title>
+<style>
+  :root{
+    --site-bg:#f2f4f1;--site-fg:#1f2a24;--site-accent:#1b6b45;--site-on-accent:#ffffff;
+    --site-surface:#ffffff;--site-muted:#6b7a70;--site-border:#dde5df;
+    --site-font:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    --site-radius:12px;--site-space:1;--site-type:1;--site-motion:1;
+    --green:var(--site-accent);--green-dark:#0f3d28;--green-soft:#e8f1ea;--gold:#c08a3e;
+    --ink:var(--site-fg);--muted:var(--site-muted);--line:var(--site-border);--bg:var(--site-bg);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:var(--site-font);
+    color:var(--ink);background:var(--bg);line-height:1.6;font-size:calc(15px * var(--site-type));}
+  .layout{display:flex;min-height:100vh;}
+
+  .sidebar{width:300px;flex:0 0 300px;background:linear-gradient(180deg,#0f3d28,#14502f);
+    color:#e8f1ea;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:30;}
+  .brand{padding:18px 20px 14px;border-bottom:1px solid rgba(255,255,255,.12);display:flex;gap:12px;align-items:center;}
+  .brand img{width:46px;height:auto;border-radius:5px;box-shadow:0 6px 16px rgba(0,0,0,.35);}
+  .brand .kicker{font-size:10px;letter-spacing:.2em;color:#9fc7ab;}
+  .brand h1{font-size:15.5px;line-height:1.3;margin:2px 0 2px;color:#fff;}
+  .brand p{margin:0;font-size:11px;color:#a9c9b4;}
+  .nav{flex:1;overflow-y:auto;padding:6px 10px 18px;}
+  .nav::-webkit-scrollbar{width:6px;}
+  .nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px;}
+  .nav-label{font-size:10px;letter-spacing:.2em;color:#87a894;margin:14px 12px 6px;text-transform:uppercase;}
+  .nav-item{display:flex;align-items:baseline;gap:9px;width:100%;padding:8px 12px;border:0;border-radius:8px;
+    background:none;color:#d6e6da;text-align:left;font-size:13.5px;cursor:pointer;font-family:inherit;}
+  .nav-item:hover{background:rgba(255,255,255,.08);color:#fff;}
+  .nav-item.active{background:#fff;color:var(--green-dark);font-weight:600;}
+  .nav-item .n{font-size:10.5px;color:#8fb39a;min-width:20px;}
+  .nav-item.active .n{color:var(--gold);}
+  .nav-item .t{flex:1;line-height:1.35;}
+  .nav-item .p{font-size:10px;color:#7fa089;white-space:nowrap;}
+  .nav-item.active .p{color:#7b8d80;}
+  .nav-item.hidden,.subs.hidden{display:none;}
+  .subs{display:none;margin:0 0 4px 30px;}
+  .sub{display:block;width:100%;text-align:left;border:0;background:none;color:#a9c9b4;
+    font-size:11.6px;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:inherit;}
+  .sub:hover{background:rgba(255,255,255,.08);color:#fff;}
+  .side-foot{padding:12px 20px 16px;border-top:1px solid rgba(255,255,255,.1);font-size:10.5px;color:#86a790;}
+
+  .main{flex:1;min-width:0;}
+  .topbar{display:none;align-items:center;gap:10px;padding:12px 16px;background:var(--green-dark);
+    color:#fff;position:sticky;top:0;z-index:20;}
+  .topbar button{background:rgba(255,255,255,.12);border:0;color:#fff;font-size:13px;padding:7px 12px;
+    border-radius:8px;cursor:pointer;font-family:inherit;}
+  .topbar .tt{font-size:14px;font-weight:600;}
+  .content{max-width:940px;margin:0 auto;padding:calc(36px * var(--site-space)) calc(30px * var(--site-space)) calc(90px * var(--site-space));}
+
+  .chapter{display:none;}
+  .chapter.visible{display:block;animation:fade calc(.2s * var(--site-motion)) ease;}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .chap-head{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px;}
+  .chap-head .row{display:flex;align-items:center;gap:12px;}
+  .chap-no{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--site-on-accent);background:var(--green);
+    padding:3px 10px;border-radius:99px;}
+  .chap-pages{font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:2px 10px;
+    border-radius:99px;background:var(--site-surface);}
+  .chap-head h2{font-size:calc(28px * var(--site-type));margin:12px 0 2px;color:var(--green-dark);letter-spacing:.01em;}
+  .chap-head .en{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;}
+
+  .home-hero{background:linear-gradient(135deg,#0f3d28,#1b6b45 65%,#2a7d54);color:#fff;
+    border-radius:calc(var(--site-radius) + 6px);padding:32px 34px;margin-bottom:26px;display:flex;gap:28px;align-items:center;
+    position:relative;overflow:hidden;}
+  .home-hero::after{content:"";position:absolute;right:-70px;bottom:-90px;width:260px;height:260px;
+    border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.18),rgba(255,255,255,0) 70%);}
+  .home-hero .txt{flex:1;min-width:0;position:relative;z-index:1;}
+  .home-hero .kicker{font-size:10.5px;letter-spacing:.26em;color:#a9cfb6;}
+  .home-hero h2{font-size:30px;margin:10px 0 8px;line-height:1.25;}
+  .home-hero p{margin:0;color:#d6e7db;font-size:14px;max-width:520px;}
+  .home-hero .meta{margin-top:16px;font-size:12px;color:#bfdcc8;letter-spacing:.04em;}
+  .home-hero .cover{width:150px;flex:0 0 150px;border-radius:8px;box-shadow:0 14px 34px rgba(0,0,0,.35);
+    position:relative;z-index:1;}
+
+  .home-title{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 12px;}
+  .home-title h3{margin:0;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);}
+  .home-title span{font-size:11px;color:#9aaaa0;}
+  .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .home-card{display:flex;gap:14px;align-items:center;background:var(--site-surface);border:1px solid var(--line);
+    border-radius:var(--site-radius);padding:12px;cursor:pointer;text-align:left;font-family:inherit;transition:calc(.18s * var(--site-motion));}
+  .home-card:hover{box-shadow:0 8px 22px rgba(20,60,40,.09);transform:translateY(-2px);border-color:#c4d9c9;}
+  .home-card img{width:84px;flex:0 0 84px;aspect-ratio:1273/1920;object-fit:cover;object-position:top;
+    border-radius:calc(var(--site-radius) - 5px);border:1px solid #e8eeea;}
+  .home-card .hc-txt{min-width:0;}
+  .home-card .no{font-size:10.5px;color:var(--gold);font-weight:700;letter-spacing:.1em;}
+  .home-card h4{margin:2px 0 3px;font-size:15px;line-height:1.3;color:var(--green-dark);}
+  .home-card .pg{font-size:11px;color:#93a398;}
+
+  .pages{display:flex;flex-direction:column;gap:22px;}
+  .page{margin:0;background:var(--site-surface);border:1px solid var(--line);border-radius:calc(var(--site-radius) * .85);overflow:hidden;scroll-margin-top:70px;
+    box-shadow:0 4px 14px rgba(20,50,35,.06);}
+  .page img{display:block;width:100%;height:auto;cursor:zoom-in;}
+  .page figcaption{padding:7px 12px;font-size:10.5px;color:#93a398;letter-spacing:.06em;
+    border-top:1px solid #eef3ef;background:#fbfcfb;}
+
+  .chap-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:40px;
+    padding-top:18px;border-top:1px solid var(--line);}
+  .chap-foot button{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:9px;
+    font-size:13px;color:#33403a;cursor:pointer;font-family:inherit;}
+  .chap-foot button:hover{background:var(--green-soft);}
+  .chap-foot .mid{font-size:11.5px;color:var(--muted);}
+
+  .lightbox{position:fixed;inset:0;background:rgba(10,20,15,.92);display:none;z-index:100;
+    align-items:flex-start;justify-content:center;overflow:auto;padding:24px;}
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:min(96vw,1100px);width:100%;height:auto;border-radius:4px;}
+  .lightbox .close{position:fixed;top:16px;right:20px;background:rgba(255,255,255,.14);border:0;
+    color:#fff;font-size:20px;width:40px;height:40px;border-radius:50%;cursor:pointer;}
+
+  @media (max-width:980px){.home-grid{grid-template-columns:1fr;}}
+  @media (max-width:860px){
+    .topbar{display:flex;}
+    .sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);
+      transition:transform calc(.25s * var(--site-motion));box-shadow:0 0 40px rgba(0,0,0,.35);}
+    .sidebar.open{transform:none;}
+    .content{padding:24px 14px 70px;}
+    .home-hero{flex-direction:column;align-items:flex-start;padding:26px 22px;}
+    .home-hero .cover{width:110px;flex:none;}
+    .home-hero h2{font-size:25px;}
+    .chap-head h2{font-size:23px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+  @media print{
+    .sidebar,.topbar,.chap-foot,.lightbox{display:none!important;}
+    .content{max-width:none;padding:0;}
+    .chapter{display:block!important;}
+    .page{page-break-after:always;border:0;box-shadow:none;}
+    .page figcaption{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="thumbs/t-cover.jpg" alt="Cover">
+      <div>
+        <div class="kicker">YANGSHUO · 2026</div>
+        <h1>CityLiving Guide</h1>
+        <p>88 pages · original layouts</p>
+      </div>
+    </div>
+    <nav class="nav" id="nav"><div class="nav-label">Start</div><button class="nav-item" data-target="c1"><span class="n">01</span><span class="t">Cover &amp; Contents</span><span class="p">P1–4</span></button><div class="subs"><button class="sub" data-page="p03">Welcome Message · 01</button><button class="sub" data-page="p05">Contents · 03</button></div><button class="nav-item" data-target="c2"><span class="n">02</span><span class="t">Overview</span><span class="p">P5–15</span></button><div class="subs"><button class="sub" data-page="p07">Guilin Map · 05</button><button class="sub" data-page="p09">Yangshuo · 07</button><button class="sub" data-page="p12">Jinbao Township · 10</button><button class="sub" data-page="p13">Gaotian Town · 11</button><button class="sub" data-page="p14">Putao Town · 12</button><button class="sub" data-page="p15">Baisha Town · 13</button></div><div class="nav-label">Destination</div><button class="nav-item" data-target="c3"><span class="n">03</span><span class="t">Villages Worth Visiting</span><span class="p">P16–19</span></button><div class="subs"><button class="sub" data-page="p18">Dutou Village · 16</button><button class="sub" data-page="p20">Zhuang Folk Songs · 18</button><button class="sub" data-page="p21">Guili Opera · 19</button></div><button class="nav-item" data-target="c4"><span class="n">04</span><span class="t">People Interview</span><span class="p">P20–24</span></button><div class="subs"><button class="sub" data-page="p22">Curator's Recommendations · 20</button><button class="sub" data-page="p23">Owen and His School · 21</button></div><div class="nav-label">Explore</div><button class="nav-item" data-target="c5"><span class="n">05</span><span class="t">Leisure Travel</span><span class="p">P25–39</span></button><div class="subs"><button class="sub" data-page="p27">Longsheng · 25</button><button class="sub" data-page="p28">Impression Sanjie Liu · 26</button><button class="sub" data-page="p30">Raft Price List · 28</button><button class="sub" data-page="p31">Dragon Lantern Parade · 29</button><button class="sub" data-page="p34">Yanbang Outdoor Camp · 32</button><button class="sub" data-page="p36">Via Ferrata &amp; Caves · 34</button><button class="sub" data-page="p38">Outdoor Shops · 36</button><button class="sub" data-page="p40">Charter Price List · 38</button></div><div class="nav-label">Stay &amp; Dine</div><button class="nav-item" data-target="c6"><span class="n">06</span><span class="t">Travel Life</span><span class="p">P40–73</span></button><div class="subs"><button class="sub" data-page="p42">Hotels · 40</button><button class="sub" data-page="p64">Hotel Price List · 62</button><button class="sub" data-page="p66">Dining · 64</button><button class="sub" data-page="p71">Cafés · 69</button><button class="sub" data-page="p74">Restaurants · 72</button></div><div class="nav-label">Practical</div><button class="nav-item" data-target="c7"><span class="n">07</span><span class="t">Events &amp; Activities</span><span class="p">P74–76</span></button><div class="subs"><button class="sub" data-page="p76">Culture Expo · 74</button><button class="sub" data-page="p77">Payment · 75</button><button class="sub" data-page="p78">Interactive Voting · 76</button></div><button class="nav-item" data-target="c8"><span class="n">08</span><span class="t">Travel Tips</span><span class="p">P77–82</span></button><div class="subs"><button class="sub" data-page="p79">Transport · 77</button><button class="sub" data-page="p80">Visa · 78</button><button class="sub" data-page="p82">Eco &amp; Safety · 80</button><button class="sub" data-page="p84">Tips for Foreign Visitors · 82</button></div><button class="nav-item" data-target="c9"><span class="n">09</span><span class="t">Map Guide</span><span class="p">P83–86</span></button><div class="subs"><button class="sub" data-page="p85">Two-Rivers Map · 83</button><button class="sub" data-page="p86">Li River Routes · 84</button></div></nav>
+    <div class="side-foot">Scanned pages from the printed guide</div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <button onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Contents</button>
+      <span class="tt">Yangshuo CityLiving Guide</span>
+    </div>
+    <main class="content">
+      <section class="chapter home visible" id="home">
+        <div class="home-hero">
+          <div class="txt">
+            <div class="kicker">CITYLIVING GUIDE · YANGSHUO 2026</div>
+            <h2>Yangshuo 2026<br>Page Reader</h2>
+            <p>All 88 pages exactly as printed. Pick a chapter on the left, or start from the contents below. Click any page to enlarge.</p>
+            <div class="meta">9 chapters · 88 pages · unchanged</div>
+          </div>
+          <img class="cover" src="pages/p01.jpg" alt="Guide cover" loading="lazy">
+        </div>
+        <div class="home-title"><h3>Contents</h3><span>9 chapters</span></div>
+        <div class="home-grid"><button class="home-card" data-nav="c1"><img src="thumbs/t-c1.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">01</span><h4>Cover &amp; Contents</h4><span class="pg">P1–4 · 6 pages</span></span></button><button class="home-card" data-nav="c2"><img src="thumbs/t-c2.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">02</span><h4>Overview</h4><span class="pg">P5–15 · 11 pages</span></span></button><button class="home-card" data-nav="c3"><img src="thumbs/t-c3.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">03</span><h4>Villages Worth Visiting</h4><span class="pg">P16–19 · 4 pages</span></span></button><button class="home-card" data-nav="c4"><img src="thumbs/t-c4.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">04</span><h4>People Interview</h4><span class="pg">P20–24 · 5 pages</span></span></button><button class="home-card" data-nav="c5"><img src="thumbs/t-c5.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">05</span><h4>Leisure Travel</h4><span class="pg">P25–39 · 15 pages</span></span></button><button class="home-card" data-nav="c6"><img src="thumbs/t-c6.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">06</span><h4>Travel Life</h4><span class="pg">P40–73 · 34 pages</span></span></button><button class="home-card" data-nav="c7"><img src="thumbs/t-c7.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">07</span><h4>Events &amp; Activities</h4><span class="pg">P74–76 · 3 pages</span></span></button><button class="home-card" data-nav="c8"><img src="thumbs/t-c8.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">08</span><h4>Travel Tips</h4><span class="pg">P77–82 · 6 pages</span></span></button><button class="home-card" data-nav="c9"><img src="thumbs/t-c9.jpg" loading="lazy" alt=""><span class="hc-txt"><span class="no">09</span><h4>Map Guide</h4><span class="pg">P83–86 · 4 pages</span></span></button></div>
+      </section>
+
+<section class="chapter" id="c1">
+  <header class="chap-head">
+    <div class="row"><span class="chap-no">01</span><span class="chap-pages">P1–4</span></div>
+    <h2>Cover &amp; Contents</h2>
+    <div class="en">Original pages · unchanged</div>
+  </header>
+  <div class="pages">
+<figure class="page" id="p01"><img src="pages/p01.jpg" loading="lazy" alt="P1"><figcaption>P1</figcaption></figure>
+<figure class="page" id="p02"><img src="pages/p02.jpg" loading="lazy" alt="P2"><figcaption>P2</figcaption></figure>
+<figure class="page" id="p03"><img src="pages/p03.jpg" loading="lazy" alt="P01"><figcaption>P01</figcaption></figure>
+<figure class="page" id="p04"><img src="pages/p04.jpg" loading="lazy" alt="P02"><figcaption>P02</figcaption></figure>
+<figure class="page" id="p05"><img src="pages/p05.jpg" loading="lazy" alt="P03"><figcaption>P03</figcaption></figure>
+<figure class="page" id="p06"><img src="pages/p06.jpg" loading="lazy" alt="P04"><figcaption>P04</figcaption></figure>
+  </div>
+  <div class="chap-foot">
+    <button data-nav="home">← Previous</button><span class="mid">01 / 09</span>
+    <button data-nav="c2">Next →</button>
+  </div>
+</section>
+<section class="chapter" id="c2">
+  <header class="chap-head">
+    <div class="row"><span class="chap-no">02</span><span class="chap-pages">P5–15</span></div>
+    <h2>Overview</h2>
+    <div class="en">Original pages · unchanged</div>
+  </header>
+  <div class="pages">
+<figure class="page" id="p07"><img src="pages/p07.jpg" loading="lazy" alt="P05"><figcaption>P05</figcaption></figure>
+<figure class="page" id="p08"><img src="pages/p08.jpg" loading="lazy" alt="P06"><figcaption>P06</figcaption></figure>
+<figure class="page" id="p09"><img src="pages/p09.jpg" loading="lazy" alt="P07"><figcaption>P07</figcaption></figure>
+<figure class="page" id="p10"><img src="pages/p10.jpg" loading="lazy" alt="P08"><figcaption>P08</figcaption></figure>
+<figure class="page" id="p11"><img src="pages/p11.jpg" loading="lazy" alt="P09"><figcaption>P09</figcaption></figure>
+<figure class="page" id="p12"><img src="pages/p12.jpg" loading="lazy" alt="P10"><figcaption>P10</figcaption></figure>
+<figure class="page" id="p13"><img src="pages/p13.jpg" loading="lazy" alt="P11"><figcaption>P11</figcaption></figure>
+<figure class="page" id="p14"><img src="pages/p14.jpg" loading="lazy" alt="P12"><figcaption>P12</figcaption></figure>
+<figure class="page" id="p15"><img src="pages/p15.jpg" loading="lazy" alt="P13"><figcaption>P13</figcaption></figure>
+<figure class="page" id="p16"><img src="pages/p16.jpg" loading="lazy" alt="P14"><figcaption>P14</figcaption></figure>
+<figure class="page" id="p17"><img src="pages/p17.jpg" loading="lazy" alt="P15"><figcaption>P15</figcaption></figure>
+  </div>
+  <div class="chap-foot">
+    <button data-nav="c1">← Previous</button><span class="mid">02 / 09</span>
+    <button data-nav="c3">Next →</button>
+  </div>
+</section>
+<section class="chapter" id="c3">
+  <header class="chap-head">
+    <div class="row"><span class="chap-no">03</span><span class="chap-pages">P16–19</span></div>
+    <h2>Villages Worth Visiting</h2>
+    <div class="en">Original pages · unchanged</div>
+  </header>
+  <div class="pages">
+<figure class="page" id="p18"><img src="pages/p18.jpg" loading="lazy" alt="P16"><figcaption>P16</figcaption></figure>
+<figure class="page" id="p19"><img src="pages/p19.jpg" loading="lazy" alt="P17"><figcaption>P17</figcaption></figure>
+<figure class="page" id="p20"><img src="pages/p20.jpg" loading="lazy" alt="P18"><figcaption>P18</figcaption></figure>
+<figure class="page" id="p21"><img src="pages/p21.jpg" loading="lazy" alt="P19"><figcaption>P19</figcaption></figure>
+  </div>
+  <div class="chap-foot">
+    <button data-nav="c2">← Previous</button><span class="mid">03 / 09</span>
+    <button data-nav="c4">Next →</button>
+  </div>
+</section>
+<section class="chapter" id="c4">
+  <header class="chap-head">
+    <div class="row"><span class="chap-no">04</span><span class="chap-pages">P20–24</span></div>
+    <h2>People Interview</h2>
+    <div class="en">Original pages · unchanged</div>
+  </header>
+  <div class="pages">
+<figure class="page" id="p22"><img src="pages/p22.jpg" loading="lazy" alt="P20"><figcaption>P20</figcaption></figure>
+<figure class="page" id="p23"><img src="pages/p23.jpg" loading="lazy" alt="P21"><figcaption>P21</figcaption></figure>
+<figure class="page" id="p24"><img src="pages/p24.jpg" loading="lazy" alt="P22"><figcaption>P22</figcaption></figure>
+<figure class="page" id="p25"><img src="pages/p25.jpg" loading="lazy" alt="P23"><figcaption>P23</figcaption></figure>
+<figure class="page" id="p26"><img src="pages/p26.jpg" loading="lazy" alt="P24"><figcaption>P24</figcaption></figure>
+  </div>
+  <div class="chap-foot">
+    <button data-nav="c3">← Previous</button><span class="mid">04 / 09</span>
+    <button data-nav="c5">Next →</button>
+  </div>
+</section>
+<section class="chapter" id="c5">
+  <header class="chap-head">
+    <div class="row"><span class="chap-no">05</span><span class="chap-pages">P25–39</span></div>
+    <h2>Leisure Travel</h2>
+    <div class="en">Original pages · unchanged</div>
+  </header>
+  <div class="pages">
+<figure class="page" id="p27"><img src="pages/p27.jpg" loading="lazy" alt="P25"><figcaption>P25</figcaption></figure>
+<figure class="page" id="p28"><img src="pages/p28.jpg" loading="lazy" alt="P26"><figcaption>P26</figcaption></figure>
+<figure class="page" id="p29"><img src="pages/p29.jpg" loading="lazy" alt="P27"><figcaption>P27</figcaption></figure>
+<figure class="page" id="p30"><img src="pages/p30.jpg" loading="lazy" alt="P28"><figcaption>P28</figcaption></figure>
+<figure class="page" id="p31"><img src="pages/p31.jpg" loading="lazy" alt="P29"><figcaption>P29</figcaption></figure>
+<figure class="page" id="p32"><img src="pages/p32.jpg" loading="lazy" alt="P30"><figcaption>P30</figcaption></figure>
+<figure class="page" id="p33"><img src="pages/p33.jpg" loading="lazy" alt="P31"><figcaption>P31</figcaption></figure>
+<figure class="page" id="p34"><img src="pages/p34.jpg" loading="lazy" alt="P32"><figcaption>P32</figcaption></figure>
+<figure class="page" id="p35"><img src="pages/p35.jpg" loading="lazy" alt="P33"><figcaption>P33</figcaption></figure>
+<figure class="page" id="p36"><img src="pages/p36.jpg" loading="lazy" alt="P34"><figcaption>P34</figcaption></figure>
+<figure class="page" id="p37"><img src="pages/p37.jpg" loading="lazy" alt="P35"><figcaption>P35</figcaption></figure>
+<figure class="page" id="p38"><img src="pages/p38.jpg" loading="lazy" alt="P36"><figcaption>P36</figcaption></figure>
+<figure class="page" id="p39"><img src="pages/p39.jpg" loading="lazy" alt="P37"><figcaption>P37</figcaption></figure>
+<figure class="page" id="p40"><img src="pages/p40.jpg" loading="lazy" alt="P38"><figcaption>P38</figcaption></figure>
+<figure class="page" id="p41"><img src="pages/p41.jpg" loading="lazy" alt="P39"><figcaption>P39</figcaption></figure>
+  </div>
+  <div class="chap-foot">
+    <button data-nav="c4">← Previous</button><span class="mid">05 / 09</span>
+    <button data-nav="c6">Next →</button>
+  </div>
+</section>
+<section class="chapter" id="c6">
+  <header class="chap-head">
+    <div class="row"><span class="chap-no">06</span><span class="chap-pages">P40–73</span></div>
+    <h2>Travel Life</h2>
+    <div class="en">Original pages · unchanged</div>
+  </header>
+  <div class="pages">
+<figure class="page" id="p42"><img src="pages/p42.jpg" loading="lazy" alt="P40"><figcaption>P40</figcaption></figure>
+<figure class="page" id="p43"><img src="pages/p43.jpg" loading="lazy" alt="P41"><figcaption>P41</figcaption></figure>
+<figure class="page" id="p44"><img src="pages/p44.jpg" loading="lazy" alt="P42"><figcaption>P42</figcaption></figure>
+<figure class="page" id="p45"><img src="pages/p45.jpg" loading="lazy" alt="P43"><figcaption>P43</figcaption></figure>
+<figure class="page" id="p46"><img src="pages/p46.jpg" loading="lazy" alt="P44"><figcaption>P44</figcaption></figure>
+<figure class="page" id="p47"><img src="pages/p47.jpg" loading="lazy" alt="P45"><figcaption>P45</figcaption></figure>
+<figure class="page" id="p48"><img src="pages/p48.jpg" loading="lazy" alt="P46"><figcaption>P46</figcaption></figure>
+<figure class="page" id="p49"><img src="pages/p49.jpg" loading="lazy" alt="P47"><figcaption>P47</figcaption></figure>
+<figure class="page" id="p50"><img src="pages/p50.jpg" loading="lazy" alt="P48"><figcaption>P48</figcaption></figure>
+<figure class="page" id="p51"><img src="pages/p51.jpg" loading="lazy" alt="P49"><figcaption>P49</figcaption></figure>
+<figure class="page" id="p52"><img src="pages/p52.jpg" loading="lazy" alt="P50"><figcaption>P50</figcaption></figure>
+<figure class="page" id="p53"><img src="pages/p53.jpg" loading="lazy" alt="P51"><figcaption>P51</figcaption></figure>
+<figure class="page" id="p54"><img src="pages/p54.jpg" loading="lazy" alt="P52"><figcaption>P52</figcaption></figure>
+<figure class="page" id="p55"><img src="pages/p55.jpg" loading="lazy" alt="P53"><figcaption>P53</figcaption></figure>
+<figure class="page" id="p56"><img src="pages/p56.jpg" loading="lazy" alt="P54"><figcaption>P54</figcaption></figure>
+<figure class="page" id="p57"><img src="pages/p57.jpg" loading="lazy" alt="P55"><figcaption>P55</figcaption></figure>
+<figure class="page" id="p58"><img src="pages/p58.jpg" loading="lazy" alt="P56"><figcaption>P56</figcaption></figure>
+<figure class="page" id="p59"><img src="pages/p59.jpg" loading="lazy" alt="P57"><figcaption>P57</figcaption></figure>
+<figure class="page" id="p60"><img src="pages/p60.jpg" loading="lazy" alt="P58"><figcaption>P58</figcaption></figure>
+<figure class="page" id="p61"><img src="pages/p61.jpg" loading="lazy" alt="P59"><figcaption>P59</figcaption></figure>
+<figure class="page" id="p62"><img src="pages/p62.jpg" loading="lazy" alt="P60"><figcaption>P60</figcaption></figure>
+<figure class="page" id="p63"><img src="pages/p63.jpg" loading="lazy" alt="P61"><figcaption>P61</figcaption></figure>
+<figure class="page" id="p64"><img src="pages/p64.jpg" loading="lazy" alt="P62"><figcaption>P62</figcaption></figure>
+<figure class="page" id="p65"><img src="pages/p65.jpg" loading="lazy" alt="P63"><figcaption>P63</figcaption></figure>
+<figure class="page" id="p66"><img src="pages/p66.jpg" loading="lazy" alt="P64"><figcaption>P64</figcaption></figure>
+<figure class="page" id="p67"><img src="pages/p67.jpg" loading="lazy" alt="P65"><figcaption>P65</figcaption></figure>
+<figure class="page" id="p68"><img src="pages/p68.jpg" loading="lazy" alt="P66"><figcaption>P66</figcaption></figure>
+<figure class="page" id="p69"><img src="pages/p69.jpg" loading="lazy" alt="P67"><figcaption>P67</figcaption></figure>
+<figure class="page" id="p70"><img src="pages/p70.jpg" loading="lazy" alt="P68"><figcaption>P68</figcaption></figure>
+<figure class="page" id="p71"><img src="pages/p71.jpg" loading="lazy" alt="P69"><figcaption>P69</figcaption></figure>
+<figure class="page" id="p72"><img src="pages/p72.jpg" loading="lazy" alt="P70"><figcaption>P70</figcaption></figure>
+<figure class="page" id="p73"><img src="pages/p73.jpg" loading="lazy" alt="P71"><figcaption>P71</figcaption></figure>
+<figure class="page" id="p74"><img src="pages/p74.jpg" loading="lazy" alt="P72"><figcaption>P72</figcaption></figure>
+<figure class="page" id="p75"><img src="pages/p75.jpg" loading="lazy" alt="P73"><figcaption>P73</figcaption></figure>
+  </div>
+  <div class="chap-foot">
+    <button data-nav="c5">← Previous</button><span class="mid">06 / 09</span>
+    <button data-nav="c7">Next →</button>
+  </div>
+</section>
+<section class="chapter" id="c7">
+  <header class="chap-head">
+    <div class="row"><span class="chap-no">07</span><span class="chap-pages">P74–76</span></div>
+    <h2>Events &amp; Activities</h2>
+    <div class="en">Original pages · unchanged</div>
+  </header>
+  <div class="pages">
+<figure class="page" id="p76"><img src="pages/p76.jpg" loading="lazy" alt="P74"><figcaption>P74</figcaption></figure>
+<figure class="page" id="p77"><img src="pages/p77.jpg" loading="lazy" alt="P75"><figcaption>P75</figcaption></figure>
+<figure class="page" id="p78"><img src="pages/p78.jpg" loading="lazy" alt="P76"><figcaption>P76</figcaption></figure>
+  </div>
+  <div class="chap-foot">
+    <button data-nav="c6">← Previous</button><span class="mid">07 / 09</span>
+    <button data-nav="c8">Next →</button>
+  </div>
+</section>
+<section class="chapter" id="c8">
+  <header class="chap-head">
+    <div class="row"><span class="chap-no">08</span><span class="chap-pages">P77–82</span></div>
+    <h2>Travel Tips</h2>
+    <div class="en">Original pages · unchanged</div>
+  </header>
+  <div class="pages">
+<figure class="page" id="p79"><img src="pages/p79.jpg" loading="lazy" alt="P77"><figcaption>P77</figcaption></figure>
+<figure class="page" id="p80"><img src="pages/p80.jpg" loading="lazy" alt="P78"><figcaption>P78</figcaption></figure>
+<figure class="page" id="p81"><img src="pages/p81.jpg" loading="lazy" alt="P79"><figcaption>P79</figcaption></figure>
+<figure class="page" id="p82"><img src="pages/p82.jpg" loading="lazy" alt="P80"><figcaption>P80</figcaption></figure>
+<figure class="page" id="p83"><img src="pages/p83.jpg" loading="lazy" alt="P81"><figcaption>P81</figcaption></figure>
+<figure class="page" id="p84"><img src="pages/p84.jpg" loading="lazy" alt="P82"><figcaption>P82</figcaption></figure>
+  </div>
+  <div class="chap-foot">
+    <button data-nav="c7">← Previous</button><span class="mid">08 / 09</span>
+    <button data-nav="c9">Next →</button>
+  </div>
+</section>
+<section class="chapter" id="c9">
+  <header class="chap-head">
+    <div class="row"><span class="chap-no">09</span><span class="chap-pages">P83–86</span></div>
+    <h2>Map Guide</h2>
+    <div class="en">Original pages · unchanged</div>
+  </header>
+  <div class="pages">
+<figure class="page" id="p85"><img src="pages/p85.jpg" loading="lazy" alt="P83"><figcaption>P83</figcaption></figure>
+<figure class="page" id="p86"><img src="pages/p86.jpg" loading="lazy" alt="P84"><figcaption>P84</figcaption></figure>
+<figure class="page" id="p87"><img src="pages/p87.jpg" loading="lazy" alt="P85"><figcaption>P85</figcaption></figure>
+<figure class="page" id="p88"><img src="pages/p88.jpg" loading="lazy" alt="P86"><figcaption>P86</figcaption></figure>
+  </div>
+  <div class="chap-foot">
+    <button data-nav="c8">← Previous</button><span class="mid">09 / 09</span>
+    <button data-nav="home">Next →</button>
+  </div>
+</section>
+    </main>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" onclick="document.getElementById('lightbox').classList.remove('open')">✕</button>
+  <img id="lightboxImg" alt="">
+</div>
+
+<script>
+(function(){
+  var chapters = [].slice.call(document.querySelectorAll('.chapter'));
+  var navItems = [].slice.call(document.querySelectorAll('.nav-item'));
+  var subs = [].slice.call(document.querySelectorAll('.sub'));
+  var sidebar = document.getElementById('sidebar');
+
+  document.querySelectorAll('.subs').forEach(function(box){
+    var item = box.previousElementSibling;
+    if(item && item.classList.contains('nav-item')) box.dataset.owner = item.dataset.target;
+  });
+
+  function show(id, pageId){
+    var target = document.getElementById(id) || document.getElementById('home');
+    chapters.forEach(function(s){ s.classList.toggle('visible', s === target); });
+    navItems.forEach(function(n){ n.classList.toggle('active', n.dataset.target === target.id); });
+    subs.forEach(function(s){
+      var box = s.closest('.subs');
+      box.style.display = (box.dataset.owner === target.id) ? 'block' : 'none';
+    });
+    sidebar.classList.remove('open');
+    scrollFix(pageId);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ scrollFix(pageId); }); });
+  }
+
+  function scrollFix(pageId){
+    if(pageId){
+      var el = document.getElementById(pageId);
+      if(el) el.scrollIntoView({behavior:'auto', block:'start'});
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function route(){
+    var hash = (location.hash || '#home').slice(1);
+    if(/^p\d+$/.test(hash)){
+      var page = document.getElementById(hash);
+      var sec = page ? page.closest('.chapter') : null;
+      show(sec ? sec.id : 'home', sec ? hash : null);
+    } else {
+      show(hash || 'home');
+    }
+  }
+
+  function go(id){
+    history.pushState(null, '', '#' + id);
+    show(id);
+  }
+  navItems.forEach(function(n){
+    n.addEventListener('click', function(){ go(n.dataset.target); });
+  });
+  subs.forEach(function(s){
+    s.addEventListener('click', function(){
+      var owner = s.closest('.subs').dataset.owner;
+      show(owner, s.dataset.page);
+      history.replaceState(null, '', '#' + s.dataset.page);
+    });
+  });
+  [].forEach.call(document.querySelectorAll('[data-nav]'), function(b){
+    b.addEventListener('click', function(){ go(b.dataset.nav); });
+  });
+  window.addEventListener('popstate', route);
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightboxImg');
+  document.addEventListener('click', function(e){
+    if(e.target.tagName === 'IMG' && e.target.closest('.page')){
+      lbImg.src = e.target.src; lb.classList.add('open');
+    } else if(e.target === lb || e.target.classList.contains('close')){
+      lb.classList.remove('open');
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') lb.classList.remove('open');
+  });
+
+  route();
+})();
+</script>
+</body>
+</html>
